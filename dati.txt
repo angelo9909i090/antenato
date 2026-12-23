@@ -29,7 +29,6 @@ Aperti anche nei giorni:
 
 
 # ----- MENU E OFFERTE (in euro) -----
-Pranzo da: 8
 Menù di pesce: 16,90
 Menù di carne: 14,90
 Pasta express carne: 8,90
@@ -102,6 +101,6 @@ Fagiolini: 3
 Zucchine in padella: 3
 
 
-# ----- SCRITTA "BOZZA" IN ALTO -----
+# ----- AVVISO "DA CONFERMARE" IN FONDO AL SITO -----
 # Scrivi no quando tutto e' confermato.
 Bozza: si
