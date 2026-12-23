@@ -1,0 +1,107 @@
+# ============================================================
+#  RISTO SELF L'ANTENATO: I DATI DEL SITO
+#  Cambia solo quello che sta DOPO i due punti, poi salva.
+#  Le righe che iniziano con # sono spiegazioni: il sito non le legge.
+#  Per controllare di aver scritto bene apri l'indirizzo del sito con in fondo ?controlla
+# ============================================================
+
+
+# ----- MENU DEL GIORNO -----
+# Una riga per ogni giorno: data, due punti, piatti separati da punto e virgola.
+# Puoi scrivere anche tutto il mese: il sito mostra da solo solo il giorno giusto.
+# Se per oggi non c'e' una riga, sul sito non compare niente.
+# Esempio (senza il # davanti):
+# 24/12/2026: Pasta alle cozze; Baccala' in umido; Insalata mista
+
+
+# ----- TELEFONO E ORARI -----
+Telefono: 0875 530491
+Apertura: 12:00
+Chiusura: 15:00
+
+
+# ----- GIORNI DI CHIUSURA E APERTURE SPECIALI -----
+# La domenica e' gia' chiusa. Nei giorni di festa il sito scrive "chiama",
+# finche' non metti la data in una di queste due righe.
+# Esempio: Chiusi nei giorni: 25/12/2026, 26/12/2026, 10/8/2027 - 20/8/2027
+Chiusi nei giorni:
+Aperti anche nei giorni:
+
+
+# ----- MENU E OFFERTE (in euro) -----
+Pranzo da: 8
+Menù di pesce: 16,90
+Menù di carne: 14,90
+Pasta express carne: 8,90
+Pasta express pesce: 9,90
+Primo di carne e Coca-Cola: 8
+Prosciutto e mozzarella: 5
+Frittura da portare via: 10
+Bistecca da portare via: 12
+
+
+# ----- PREZZI DEI SINGOLI PIATTI (in euro) -----
+# Cambia solo il prezzo, non il nome del piatto.
+
+# Terra
+
+# Antipasti
+Antipasto misto di terra: 6
+Bruschette miste: 3
+Caprese: 5
+
+# Primi
+Pasta al pomodoro: 6
+Pasta alla bolognese: 6
+Pasta all'amatriciana: 6
+Pasta alla boscaiola: 6
+Pasta al forno: 6
+Lasagna: 6
+
+# Secondi
+Bistecca di vitello alla piastra: 12
+Petto di pollo alla piastra: 7
+Braciola di maiale alla piastra: 7
+Formaggi misti: 3
+Pollo al forno: 7
+Scaloppina di pollo: 7
+Pizzaiola: 7
+Spezzatino di vitello e patate: 7
+Salsiccia in umido: 7
+
+# Mare
+
+# Antipasti
+Antipasto di mare: 7
+
+# Primi
+Pasta ai frutti di mare: 7
+Pasta agli scampi: 7
+Pasta alle cozze: 7
+Pasta con tonno: 7
+Pasta con cicale: 7
+
+# Secondi
+Baccalà in umido: 9
+Pesce spada: 9
+Branzino in umido: 9
+Orata in umido: 9
+Sogliola in umido: 9
+Seppie e piselli: 9
+Pesce al forno: 9
+Frittura mista di paranza: 10
+
+# Contorni
+Insalata mista: 3
+Insalata verde: 3
+Pomodori: 3
+Patatine fritte: 3
+Peperoni in agrodolce: 3
+Spinaci: 3
+Fagiolini: 3
+Zucchine in padella: 3
+
+
+# ----- SCRITTA "BOZZA" IN ALTO -----
+# Scrivi no quando tutto e' confermato.
+Bozza: si
