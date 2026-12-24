@@ -12,6 +12,7 @@
 # Se per oggi non c'e' una riga, sul sito non compare niente.
 # Esempio (senza il # davanti):
 # 24/12/2026: Pasta alle cozze; Baccala' in umido; Insalata mista
+1/3/2027: Caprese
 
 
 # ----- AVVISI, PIATTI FINITI, PIATTI NUOVI -----
