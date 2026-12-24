@@ -5,24 +5,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self';style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src 'self';img-src data:;base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src 'self';frame-src 'self';font-src 'self';img-src data:;base-uri 'none';form-action 'none'">
 <title>Gestione del sito, L'Antenato</title>
 <link rel="icon" href="data:,">
 <style>@font-face{font-family:Al;font-weight:700;font-display:swap;src:url(../a/sfondo-3.b558e98d0f.woff2) format("woff2")}
 :root{--w:#f5eee0;--k:#2a1f18;--e:#2b1e16;--b:#0b61a3;--r:#a9231f;--y:#f2b52d;--l:#2a1f1833;--m:#65564a;--serif:Al,Georgia,"Times New Roman",serif}
 *,::before,::after{box-sizing:border-box}
-html{scroll-padding:16px 0 120px;-webkit-text-size-adjust:100%}
+html{scroll-padding:92px 0 120px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--w);color:var(--k);font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:104px}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.2;margin:0;text-wrap:balance}
 p{margin:0 0 12px;max-width:62ch}
 a{color:var(--b)}
 [hidden]{display:none!important}
 .in{max-width:792px;margin:0 auto;padding:0 16px}
-header{background:var(--e);color:var(--w);padding:20px 0 8px}
-header h1{font-size:32px}
-header p{margin:4px 0 0}
+header{background:var(--e);color:var(--w);padding:8px 0}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header h1{font-size:28px}
 header a{color:var(--w);display:inline-flex;align-items:center;min-height:48px}
-.how{padding:20px 0 8px}
+.how{padding:16px 0 4px}
+.alt{font-size:21px;margin:32px 0 8px}
 button,input,select,textarea{font:inherit;color:inherit;border-radius:3px}
 button,.go{min-height:48px;padding:8px 16px;border:1px solid var(--k);background:transparent;cursor:pointer;text-align:center;touch-action:manipulation}
 .go{display:inline-flex;align-items:center;justify-content:center;background:var(--y);border-color:var(--y);color:var(--k);font-weight:600;text-decoration:none;border-radius:3px}
@@ -47,7 +48,9 @@ details{border-top:1px solid var(--l)}details:last-of-type{border-bottom:1px sol
 summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;min-height:80px;padding:12px 0;touch-action:manipulation}
 summary::-webkit-details-marker{display:none}
 summary>div{flex:1;min-width:0}
-summary h2{font-size:25px}
+summary h2{font-size:26px}
+@media(min-height:600px){#app details[open]>summary{position:sticky;top:0;z-index:1;background:var(--w);border-bottom:1px solid var(--l)}}
+#app details[open]>.c{padding-top:16px}
 summary small{display:block;font-size:16px;color:var(--m);margin-top:4px}
 summary::after{content:"+";font:700 32px/1 var(--serif);width:24px;text-align:center}
 details[open]>summary::after{content:"\2212"}
@@ -75,7 +78,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .w{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .w button{padding:8px 12px}.w [aria-pressed=true]{background:var(--r);border-color:var(--r);color:#fff;font-weight:600}
 .warn{border:1px solid var(--r);padding:12px 16px;margin-bottom:16px}
-.bar{position:fixed;inset:auto 0 0;background:var(--e);color:var(--w);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.bar{z-index:2;position:fixed;inset:auto 0 0;background:var(--e);color:var(--w);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
 .bar .in{display:flex;align-items:center;gap:12px;justify-content:space-between}
 .bar p{margin:0;line-height:1.25}
 .bar .go{flex:none}
@@ -90,6 +93,15 @@ dialog::backdrop{background:#2b1e16cc}
 .st li{counter-increment:s;position:relative;padding:0 0 16px 40px}
 .st li::before{content:counter(s);position:absolute;left:0;top:-3px;font:700 26px/1.2 var(--serif)}
 .st .go{margin-top:-10px}.st a{display:inline-block;padding:11px 0;margin:-11px 0}
+.ok{border:2px solid var(--k);padding:12px 16px;margin:16px 0}.ok>:last-child,.warn>:last-child{margin-bottom:0}
+.big{font-size:21px;width:100%;min-height:64px}
+.warn .chk{align-items:flex-start;padding:12px 0;border-top:1px solid var(--l)}
+#altri{margin-top:24px}#altri summary{min-height:56px;font-weight:600}
+#prv{max-width:none;overflow:hidden}#prv .pv{display:flex;flex-direction:column;height:100%}
+#prv .top{background:var(--e);color:var(--w);padding:8px 16px 12px}#prv .top p{margin:0;flex:1;line-height:1.3}#prv .top [data-pv]{flex:1}
+#prv .top button{border-color:var(--w)}#prv .top [aria-pressed=true]{background:var(--w);color:var(--k)}#prv .top .go{border-color:var(--y)}
+#prv .top :focus-visible{outline-color:var(--y)}
+#prv .row{gap:8px;align-items:center;margin-top:8px;max-width:760px}#prv iframe{flex:1;width:100%;border:0;background:var(--w)}
 .way{border-top:1px solid var(--l);padding-top:24px;margin-top:16px}.way h3{margin:0 0 16px}
 @media(min-width:700px){
  .g ul{columns:2;column-gap:32px;border:0}.g li{break-inside:avoid}
@@ -103,12 +115,10 @@ dialog::backdrop{background:#2b1e16cc}
 <body>
 <header><div class="in">
 <h1>Gestione del sito</h1>
-<p>Risto Self L'Antenato</p>
-<a href="../" target="_blank" rel="noopener">Guarda il sito</a>
+<a href="../" target="_blank" rel="noopener">Vedi il sito</a>
 </div></header>
 <main class="in">
-<div class="how"><p>Apri una voce, cambia quello che serve, poi premi il pulsante giallo in basso.</p>
-<p>Questa pagina prepara le modifiche ma non può salvarle: le salvi tu su GitHub, che ti chiede di entrare con il tuo accesso.</p></div>
+<div class="how"><p>Che cosa vuoi cambiare? Sul sito non cambia niente finché non lo confermi tu su GitHub, con il tuo accesso.</p></div>
 <noscript><p class="warn">Per usare questa pagina devi attivare JavaScript nel browser.</p></noscript>
 <p id="load" role="status">Sto leggendo i dati del sito…</p>
 <div id="fail" class="warn" role="alert" hidden>
@@ -116,21 +126,21 @@ dialog::backdrop{background:#2b1e16cc}
 <div class="f"><button type="button" id="retry" class="go">Riprova</button></div>
 <label for="pick">Oppure scegli tu il file dati.txt</label><input type="file" id="pick" accept=".txt,text/plain">
 </div>
-<div id="late" class="warn" role="status" hidden><p>Le ultime modifiche che hai preparato non sono ancora sul sito. Se le hai appena salvate, aspetta un minuto e ricarica: altrimenti rischi di perderle.</p><button type="button" id="relo">Ricarica la pagina</button></div>
+<div id="late" class="ok" role="status" hidden></div>
 
 <div id="app" hidden>
-<details open id="s1"><summary><div><h2>Piatti di oggi</h2><small id="x1"></small></div></summary><div class="c">
+<details id="s1"><summary><div><h2>Piatti di oggi</h2><small id="x1"></small></div></summary><div class="c">
 <div class="f"><label for="day">Per quale giorno?</label><input type="date" id="day" aria-describedby="dayT dayE"><p class="hint" id="dayT"></p><p class="er" id="dayE" role="alert"></p></div>
 <h3 id="selH">Piatti scelti</h3>
 <p id="selN">Ancora nessuno. Tocca i piatti qui sotto.</p>
+<div class="f" id="ieri" hidden><button type="button" id="ieriB"></button><p class="hint" id="ieriT"></p></div>
 <ol class="sel" id="sel"></ol>
 <p class="er" id="maxE" role="alert"></p>
-<div class="f"><label for="free">Un piatto che non è nella lista</label><div class="row"><input id="free" autocomplete="off" enterkeyhint="done" aria-describedby="freeE"><button type="button" id="freeB">Aggiungi</button></div><p class="er" id="freeE" role="alert"></p></div>
-<div class="f"><label for="qDay">Cerca nella lista</label><input type="search" id="qDay" autocomplete="off"></div>
+<div class="f"><label for="free">Cerca un piatto, o scrivine uno nuovo</label><div class="row"><input id="free" autocomplete="off" enterkeyhint="done" aria-describedby="freeE"><button type="button" id="freeB">Aggiungi</button></div><p class="er" id="freeE" role="alert"></p></div>
 <div id="lDay"></div>
 </div></details>
 
-<details id="s2"><summary><div><h2>Finiti oggi</h2><small id="x2"></small></div></summary><div class="c">
+<details id="s2"><summary><div><h2>Piatti finiti</h2><small id="x2"></small></div></summary><div class="c">
 <p>Tocca i piatti finiti. Toccali di nuovo per rimetterli.</p>
 <div class="f" role="radiogroup" aria-labelledby="modH"><span class="lab" id="modH">Per quanto tempo?</span>
 <label class="chk"><input type="radio" name="mod" value="o" checked>Solo per oggi</label>
@@ -140,24 +150,28 @@ dialog::backdrop{background:#2b1e16cc}
 </div></details>
 
 <details id="s3"><summary><div><h2>Avviso</h2><small id="x3"></small></div></summary><div class="c">
-<p>Un messaggio breve che si legge sul sito.</p>
 <div class="f"><label for="avT">Testo dell'avviso</label><textarea id="avT" aria-describedby="avN avE"></textarea><p class="hint" id="avN"></p><p class="er" id="avE" role="alert"></p></div>
 <div class="f"><label for="avD">Fino a quando? (puoi lasciarlo vuoto)</label><input type="date" id="avD" aria-describedby="avH avF"><p class="hint" id="avH"></p><p class="er" id="avF" role="alert"></p></div>
 <button type="button" id="avX">Togli l'avviso</button>
 </div></details>
 
 <details id="s4"><summary><div><h2>Prezzi</h2><small id="x4"></small></div></summary><div class="c">
-<p>Scrivi il prezzo nuovo, per esempio 7,50. Se nascondi un piatto, non si vede più sul sito.</p>
 <div class="f"><label for="qPre">Cerca un piatto</label><input type="search" id="qPre" autocomplete="off"></div>
 <div id="lPre"></div>
 </div></details>
 
+<h2 class="alt">Altre cose</h2>
 <details id="s5"><summary><div><h2>Chiusure, orari e telefono</h2><small id="x5"></small></div></summary><div class="c">
 <h3>Giorni di chiusura</h3><p>La domenica è già chiusa, non serve scriverla.</p>
 <div data-per="chiusi"></div>
 <h3>Aperture speciali</h3><p>Domeniche o feste in cui resti aperto.</p>
 <div data-per="aperti"></div>
-<h3>Orario</h3>
+<h3>Orario diverso per un giorno</h3><p>Quel giorno siete aperti, anche se è domenica o festa.</p>
+<ul class="sel" id="spL"></ul>
+<div class="f"><label for="spD">Giorno</label><input type="date" id="spD" aria-describedby="spE"></div>
+<div class="two"><div><label for="spA">Apre alle</label><input type="time" id="spA" aria-describedby="spE"></div><div><label for="spC">Chiude alle</label><input type="time" id="spC" aria-describedby="spE"></div></div><p class="er" id="spE" role="alert"></p>
+<div style="margin-top:12px"><button type="button" id="spB">Aggiungi l'orario</button></div>
+<h3>Orario di sempre</h3>
 <div class="two"><div><label for="hA">Apertura</label><input type="time" id="hA" aria-describedby="hE"></div><div><label for="hC">Chiusura</label><input type="time" id="hC" aria-describedby="hE"></div></div><p class="er f" id="hE" role="alert"></p>
 <h3>Telefono</h3>
 <div class="f"><label for="tel">Numero da chiamare</label><input type="tel" id="tel" autocomplete="off" aria-describedby="telE"><p class="er" id="telE" role="alert"></p></div>
@@ -176,7 +190,7 @@ dialog::backdrop{background:#2b1e16cc}
 <button type="button" class="go" id="nB">Aggiungi il piatto</button>
 <div id="nW"><h3>Piatti che hai aggiunto</h3><ul class="sel" id="nL"></ul></div>
 <h3>Cambia gli ingredienti di un piatto</h3>
-<p>Quello che scrivi prende il posto di tutto il testo che c'è adesso, allergeni compresi. <a href="../#menu" target="_blank" rel="noopener">Leggi il menù di adesso</a></p>
+<p>Quello che scrivi prende il posto di tutto il testo che c'è adesso, allergeni compresi. <a href="../menu/" target="_blank" rel="noopener">Leggi il menù di adesso</a></p>
 <div class="f"><label for="iS">Quale piatto?</label><select id="iS"></select><p class="er" id="iSE" role="alert"></p></div>
 <div data-ing="i"></div>
 <button type="button" class="go" id="iB">Cambia gli ingredienti</button>
@@ -190,12 +204,23 @@ dialog::backdrop{background:#2b1e16cc}
 <dialog id="dlg" aria-labelledby="dH"><div class="d">
 <button type="button" id="back">Torna indietro</button>
 <h2 id="dH" tabindex="-1">Controlla le modifiche</h2>
-<p>A sinistra della freccia c'è com'è adesso, a destra come diventa.</p>
+<div id="conf" class="warn" role="alert" hidden><p>Il sito è cambiato mentre lavoravi qui, forse da un altro telefono. Per ora non si può salvare.</p><p>Le tue modifiche sono al sicuro: le rimetto io sui dati nuovi, poi le ricontrolli.</p><button type="button" class="go" id="confB">Prendi i dati nuovi</button></div>
+<p id="persi" class="er" role="status"></p>
+<div id="sic" class="warn" role="group" aria-labelledby="sicH" hidden><strong id="sicH">Sei sicuro? Metti il segno se è giusto.</strong><div id="sicL"></div></div>
 <ul class="ch" id="ch"></ul>
 <button type="button" id="undo">Annulla tutto</button>
 <div id="ways">
-<h2 style="margin-top:40px">Adesso salva</h2>
-<p>Scegli uno dei due modi. Finché non arrivi in fondo, sul sito non cambia niente.</p>
+<p style="margin-top:24px"><button type="button" id="ant">Guarda com'è sul sito</button></p>
+<p id="fermo" class="er"></p>
+<div id="vie">
+<div id="via1"><h2 style="margin-top:32px">Salva</h2>
+<ol class="st"><li>Premi qui: si apre GitHub. La prima volta ti chiede di entrare.<br><a class="go big" style="display:flex;margin:12px 0 0" id="inv" target="_blank" rel="noopener noreferrer">Salva sul sito</a><p class="er" id="invE" role="alert"></p></li>
+<li id="inc" hidden>Il testo è lungo e l'ho copiato: su GitHub tieni premuto nel riquadro grande e scegli Incolla.</li>
+<li>Su GitHub premi il pulsante verde in fondo: <strong lang="en">Create</strong> oppure <strong lang="en">Submit new issue</strong>. Non cambiare niente.</li>
+<li>Torna qui: ti dico io quando il sito è aggiornato.</li></ol></div>
+</div></div>
+<div id="stato" class="ok" role="status" hidden></div>
+<details id="altri"><summary>Altri modi per salvare</summary>
 <div class="way"><h3>Modo A: con il file</h3><ol class="st">
 <li><button type="button" class="go" id="down">Scarica il file dati.txt</button><p class="hint" id="downT" role="status"></p></li>
 <li><a href="https://github.com/angelo9909i090/antenato/upload/main" target="_blank" rel="noopener noreferrer">Apri la pagina di GitHub</a> ed entra, se te lo chiede.</li>
@@ -207,8 +232,10 @@ dialog::backdrop{background:#2b1e16cc}
 <li><a href="https://github.com/angelo9909i090/antenato/edit/main/dati.txt" target="_blank" rel="noopener noreferrer">Apri il file su GitHub</a> ed entra, se te lo chiede.</li>
 <li>Tocca dentro il testo, seleziona tutto e incolla. Il testo vecchio deve sparire.</li>
 <li>Premi il pulsante verde <strong lang="en">Commit changes</strong>. Se si apre una finestra, premilo ancora.</li></ol></div>
-<div class="way"><h3>Alla fine</h3><p>Dopo un minuto controlla il sito: in alto leggi se è tutto scritto bene.</p><a class="go" href="../?controlla" target="_blank" rel="noopener">Controlla il sito</a></div>
-</div></div></dialog>
+<div class="way"><h3>Alla fine</h3><p>Dopo un minuto controlla il sito: in alto leggi se è tutto scritto bene.</p><a class="go" href="../menu/?controlla" target="_blank" rel="noopener">Controlla il sito</a></div>
+</details></div></dialog>
+
+<dialog id="prv" aria-labelledby="pvH"><div class="pv"><div class="top"><div class="row"><p id="pvH">È una prova: il sito non è ancora cambiato.</p><button type="button" class="go" id="pvX">Chiudi</button></div><div class="row"><button type="button" data-pv="../menu/?anteprima" aria-pressed="true">Menù</button><button type="button" data-pv="../?anteprima" aria-pressed="false">Prima pagina</button></div></div><iframe id="pvF" title="Anteprima del sito"></iframe></div></dialog>
 
 <script>
 "use strict";
@@ -236,6 +263,7 @@ const riga=l=>{const s=l.trim(),c=l.indexOf(":");if(!s||/^[#=\-\[]/.test(s)||c<0
  if(k==="chiusi nei giorni")return{t:"chiusi",v,c};if(k==="aperti anche nei giorni")return{t:"aperti",v,c};if(k==="bozza")return{t:"boz",v,c};
  if(k==="avviso")return{t:"avviso",d:null,v,c};if(m=/^avviso\s+fino\s+al\s+(.+)$/i.exec(K))return{t:"avviso",d:dt(m[1]),v,c};
  if(k==="non disponibili")return{t:"finS",v,c};if(m=/^non\s+disponibili\s+il\s+(.+)$/i.exec(K))return{t:"finO",d:dt(m[1]),v,c};
+ if(m=/^orario\s+del\s+(.+)$/i.exec(K))return{t:"spe",d:dt(m[1]),v,c};
  if(k==="nuovo piatto")return{t:"np",v,c,k:kk(v.split(";")[2]||"")};
  if(m=/^ingredienti\s+di\s+(.+)$/i.exec(K))return{t:"ing",k:kk(m[1]),v,c};
  return{t:"pre",k,n:K,v,c}};
@@ -258,13 +286,14 @@ const val=(M,id)=>{const[t,a]=id.split("|"),f=(t,p=()=>1)=>M.r.find(x=>x.t===t&&
  case"np":{const x=M.np.find(x=>x.k===a);return x?{rep:x.rep,por:x.por,n:x.n,p:prez(x.p)??x.p,ing:x.ing}:null}
  case"ing":{const x=f("ing",x=>x.k===a);return x?x.v:null}
  case"chiusi":case"aperti":return L(f(t));
+ case"spe":{const x=f("spe",x=>same(x.d,a));if(!x)return null;const w=x.v.split(/\s*[-–]\s*/).map(ora);return w.length===2&&w[0]&&w[1]?w:[x.v,""]}
  case"orari":{const g=k=>ora((f(k)||{v:""}).v);return[g("apre"),g("chiude")]}
  case"tel":return(f("tel")||{v:""}).v;
  case"boz":{const x=f("boz");return x?!/^no/i.test(x.v):true}}};
 
 /* ---------- scrittura del file ---------- */
 const SEZ=["# ----- AVVISI E DISPONIBILITA' -----","# Avviso: un messaggio breve sul sito. Con la data sparisce da solo.","# Esempio: Avviso fino al 6/1/2027: Il 6 gennaio siamo chiusi","# Non disponibili: piatti finiti, separati da punto e virgola.","# Esempio: Non disponibili il 24/12/2026: Lasagna; Caprese","# Nuovo piatto: reparto; portata; nome; prezzo; ingredienti, con gli allergeni tra [ ]","# Ingredienti di Lasagna: prende il posto degli ingredienti sul sito"];
-let base="",B,C,ops=new Map(),esportato="",finito="";
+let base="",ver="",aMano=false,B,C,ops=new Map(),esportato="";
 const scrivi=()=>{if(!ops.size)return base;const cr=/\r\n/.test(base)?"\r":"",L=base.split("\n"),hd=/^#\s*-{3,}/,
  coda=re=>{let i=L.findIndex(l=>hd.test(l)&&re.test(l));
   if(i<0&&re===AV){let j=L.findIndex(l=>/^#\s*-{3,}\s*MEN[UÙ] E OFFERTE/i.test(l));const b=SEZ.map(x=>x+cr);
@@ -278,7 +307,7 @@ const scrivi=()=>{if(!ops.size)return base;const cr=/\r\n/.test(base)?"\r":"",L=
   if(!n.length){L.splice(coda(re),0,key+":"+(v?" "+v:"")+cr);return}
   n.slice(0,tutte?n.length:1).forEach(([i,x])=>L[i]=(tieni&&tieni(x)?L[i].slice(0,x.c):key)+":"+(v?" "+v:"")+(L[i].endsWith("\r")?"\r":""));
   if(!tutte)n.slice(1).reverse().forEach(([i])=>L.splice(i,1))},
- AV=/AVVISI E DISPONIBILITA/i,OR=/TELEFONO/i,CH=/GIORNI DI CHIUSURA/i,si=()=>1,li=a=>a.length?a.join("; "):null;
+ AV=/AVVISI/i,OR=/TELEFONO/i,CH=/GIORNI DI CHIUSURA/i,si=()=>1,li=a=>a.length?a.join("; "):null;
  for(const[id,v]of ops){const[t,a]=id.split("|");
   if(t==="day")metti(x=>x.t===t&&same(x.d,a),it(a),li(v),/MEN[UÙ] DEL GIORNO/i,x=>x.d[2]);
   else if(t==="finO")metti(x=>x.t===t&&same(x.d,a),"Non disponibili il "+it(a),li(v),AV,x=>x.d[2]);
@@ -287,6 +316,7 @@ const scrivi=()=>{if(!ops.size)return base;const cr=/\r\n/.test(base)?"\r":"",L=
   else if(t==="pre")metti(x=>x.t===t&&x.k===a,"",v,AV,si,1);
   else if(t==="np")metti(x=>x.t===t&&x.k===a,"Nuovo piatto",v&&[v.rep,v.por,v.n,v.p].concat(v.ing||[]).join("; "),AV,si);
   else if(t==="ing")metti(x=>x.t===t&&x.k===a,"Ingredienti di "+nome(a),v,AV,si);
+  else if(t==="spe")metti(x=>x.t===t&&same(x.d,a),"Orario del "+it(a),v&&v.join("-"),CH,x=>x.d[2]);
   else if(t==="chiusi")metti(x=>x.t===t,"Chiusi nei giorni",v.join(", "),CH,si);
   else if(t==="aperti")metti(x=>x.t===t,"Aperti anche nei giorni",v.join(", "),CH,si);
   else if(t==="orari"){const o=val(B,id);v[0]!==o[0]&&metti(x=>x.t==="apre","Apertura",v[0],OR,si);v[1]!==o[1]&&metti(x=>x.t==="chiude","Chiusura",v[1],OR,si)}
@@ -294,7 +324,7 @@ const scrivi=()=>{if(!ops.size)return base;const cr=/\r\n/.test(base)?"\r":"",L=
   else if(t==="boz")metti(x=>x.t===t,"Bozza",v?"si":"no",/DA CONFERMARE/i,si)}
  return L.join("\n")};
 const uguali=(a,b)=>JSON.stringify(a)===JSON.stringify(b),
-set=(id,v)=>{uguali(v,val(B,id))?ops.delete(id):ops.set(id,v);C=parse(scrivi());mostra()},
+set=(id,v)=>{uguali(v,val(B,id))?ops.delete(id):ops.set(id,v);C=parse(scrivi());bozza();mostra()},
 nome=k=>{const p=[...B.piatti,...B.np,...(C||B).np].find(p=>p.k===k);return p?p.n:k};
 
 /* ---------- errori ---------- */
@@ -307,22 +337,28 @@ vivo=(i,f)=>{i.addEventListener("input",()=>f(false));i.addEventListener("change
 const lista=q=>{const h=C.piatti.filter(p=>!p.off&&val(C,"pre|"+p.k)!=="no");return h.concat(C.np.map(p=>({k:p.k,n:p.n,g:"Piatti aggiunti"})),q.filter(n=>!h.concat(C.np).some(p=>p.k===kk(n))).map(n=>({k:kk(n),n,g:"Altri"})))},
 gruppi=(box,ps,fa)=>{const sig=JSON.stringify(ps.map(p=>[p.k,p.n,p.g]));if(box.sig===sig)return;box.sig=sig;box.textContent="";const G=new Map();ps.forEach(p=>{G.has(p.g)||G.set(p.g,[]);G.get(p.g).push(p)});
  G.forEach((a,g)=>box.append(el("div",{className:"g"},el("h4",{},g),el("ul",{},...a.map(p=>{const l=el("li",{},...fa(p));l.dataset.k=p.k;return l})))));
- box.append(el("p",{className:"vuoto",hidden:true,role:"status"},"Nessun piatto con questo nome."));filtra(box)},
+ box.append(el("p",{className:"vuoto",hidden:true,role:"status"},box.id==="lDay"?"Non è nella lista. Premi Aggiungi per metterlo lo stesso.":"Nessun piatto con questo nome."));filtra(box)},
 filtra=box=>{const q=kk(box.q.value);let n=0;$$("li",box).forEach(l=>{l.hidden=!l.dataset.k.includes(q);l.hidden||n++});$$(".g",box).forEach(g=>g.hidden=!$("li:not([hidden])",g));$(".vuoto",box).hidden=!!n};
-[["lDay","qDay"],["lFin","qFin"],["lPre","qPre"]].forEach(([l,q])=>{const b=$("#"+l);b.q=$("#"+q);b.q.oninput=()=>filtra(b)});
+[["lDay","free"],["lFin","qFin"],["lPre","qPre"]].forEach(([l,q])=>{const b=$("#"+l);b.q=$("#"+q);b.q.addEventListener("input",()=>filtra(b))});
 
 /* 1. piatti del giorno */
 const day=$("#day"),gid=()=>"day|"+day.value,
-unGiorno=(v)=>{if(!isD(day.value))return $("#dayE").textContent="Scegli prima il giorno.",day.focus();$("#maxE").textContent="";if(v.length>14)return $("#maxE").textContent="Al massimo 14 piatti per giorno. Togline uno prima.",false;set(gid(),v);return true},
-tocca=p=>{const v=val(C,gid());unGiorno(v.some(n=>kk(n)===p.k)?v.filter(n=>kk(n)!==p.k):v.concat(p.n))};
+unGiorno=(v)=>{if(!isD(day.value))return $("#dayE").textContent="Scegli prima il giorno.",day.focus(),false;$("#maxE").textContent="";if(v.length>14)return $("#maxE").textContent="Al massimo 14 piatti per giorno. Togline uno prima.",false;set(gid(),v);return true},
+tocca=p=>{const v=val(C,gid()),F=$("#free");if(F.value){F.value="";errore(F,$("#freeE"),"");filtra($("#lDay"))}unGiorno(v.some(n=>kk(n)===p.k)?v.filter(n=>kk(n)!==p.k):v.concat(p.n))};
 day.onchange=()=>{$("#dayE").textContent=!isD(day.value)?"Scegli un giorno.":day.value<oggi()?"Questo giorno è già passato.":"";$("#maxE").textContent="";mostra()};
 const aggiungi=()=>{const f=$("#free"),a=split(f.value),E=$("#freeE"),v=val(C,gid());
  if(!a.length)return errore(f,E,"Scrivi il nome del piatto."),bad.delete(f),f.focus();
  if(a.some(n=>n.length>60))return errore(f,E,"Il nome è troppo lungo: al massimo 60 lettere."),f.focus();
- const nuovi=a.filter((n,i)=>!v.concat(a.slice(0,i)).some(y=>kk(y)===kk(n)));
+ const noti=lista([]),nuovi=a.map(n=>(noti.find(p=>p.k===kk(n))||{n}).n).filter((n,i)=>!v.concat(a.slice(0,i)).some(y=>kk(y)===kk(n)));
  if(!nuovi.length)return errore(f,E,"Questo piatto c'è già."),f.focus();
- errore(f,E,"");if(unGiorno(v.concat(nuovi))){f.value="";f.focus()}};
+ errore(f,E,"");if(unGiorno(v.concat(nuovi))){f.value="";filtra($("#lDay"));f.focus()}};
 $("#freeB").onclick=aggiungi;$("#free").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();aggiungi()}};$("#free").oninput=()=>errore($("#free"),$("#freeE"),"");
+
+/* l'ultimo giorno prima di quello scelto che ha dei piatti */
+const prima=()=>isD(day.value)?C.r.filter(x=>x.t==="day"&&x.d&&x.d[2]&&iso(x.d)<day.value&&split(x.v).length).map(x=>iso(x.d)).sort().pop():null;
+$("#ieriB").onclick=()=>{const p=prima();if(p){unGiorno(val(C,"day|"+p));$("#sel button")?.focus()}};
+/* si apre una voce alla volta */
+$$("#app>details>summary").forEach(q=>q.addEventListener("click",()=>{const d=q.parentNode;if(!d.open)$$("#app>details").forEach(x=>x!==d&&(x.open=false));setTimeout(()=>d.open&&d.scrollIntoView({block:"start"}))}));
 
 /* 2. finiti */
 const finito_=p=>{const o="finO|"+oggi(),a=val(C,o),s=val(C,"finS"),h=n=>kk(n)===p.k;
@@ -352,9 +388,14 @@ detto=x=>{const p=per(x);if(!p||!p[0][2]||!p[1][2])return x;return iso(p[0])===i
 $$("[data-per]").forEach(b=>{const t=b.dataset.per,u=el("ul",{className:"sel"}),d1=el("input",{type:"date",id:t+"1"}),d2=el("input",{type:"date",id:t+"2"}),E=el("p",{className:"er",role:"alert",id:t+"E"}),k=el("button",{type:"button"},t==="chiusi"?"Aggiungi la chiusura":"Aggiungi l'apertura");
  [d1,d2].forEach(d=>{d.setAttribute("aria-describedby",t+"E");d.oninput=()=>errore(d1,E,"")});
  b.append(u,el("div",{className:"two"},el("div",{},el("label",{htmlFor:t+"1"},"Dal giorno"),d1),el("div",{},el("label",{htmlFor:t+"2"},"Al giorno"),d2)),el("p",{className:"hint"},"Per un giorno solo lascia vuoto il secondo."),E,el("div",{style:"margin-top:12px"},k));
- k.onclick=()=>{const a=d1.value,z=d2.value||a,v=val(C,t),al=val(C,t==="chiusi"?"aperti":"chiusi"),m=!isD(a)||!isD(z)||d2.validity.badInput?"Scegli il giorno.":z<a?"Il secondo giorno viene prima del primo.":z<oggi()?"Questi giorni sono già passati.":v.some(x=>tocco([a,z],x))?"Questi giorni ci sono già, tutti o in parte.":al.some(x=>tocco([a,z],x))?"Lo stesso giorno non può essere sia chiuso sia aperto.":"";
+ k.onclick=()=>{const a=d1.value,z=d2.value||a,v=val(C,t),al=val(C,t==="chiusi"?"aperti":"chiusi"),m=!isD(a)||!isD(z)||d2.validity.badInput?"Scegli il giorno.":z<a?"Il secondo giorno viene prima del primo.":z<oggi()?"Questi giorni sono già passati.":v.some(x=>tocco([a,z],x))?"Questi giorni ci sono già, tutti o in parte.":t==="chiusi"&&speciali().some(d=>d>=a&&d<=z)?"In questi giorni c'è un orario diverso: prima toglilo.":al.some(x=>tocco([a,z],x))?"Lo stesso giorno non può essere sia chiuso sia aperto.":"";
   errore(d1,E,m);bad.delete(d1);if(m)return d1.focus();d1.value=d2.value="";set(t,v.concat(a===z?it(a):it(a)+" - "+it(z)))};
  b.sync=()=>{u.textContent="";val(C,t).forEach((x,i)=>u.append(el("li",{},el("span",{},detto(x)),el("button",{type:"button",className:"lk",ariaLabel:"Togli "+detto(x),onclick:()=>{set(t,val(C,t).filter((_,j)=>j!==i));d1.focus()}},"Togli"))))};});
+const spD=$("#spD"),spA=$("#spA"),spC=$("#spC"),speciali=()=>C.r.filter(x=>x.t==="spe"&&x.d&&x.d[2]).map(x=>iso(x.d)).sort();
+[spD,spA,spC].forEach(i=>i.oninput=()=>errore(spD,$("#spE"),""));
+$("#spB").onclick=()=>{const d=spD.value,a=spA.value,c=spC.value,m=!isD(d)?"Scegli il giorno.":d<oggi()?"Questo giorno è già passato.":!a||!c?"Scrivi tutti e due gli orari.":c<=a?"La chiusura deve venire dopo l'apertura.":val(C,"chiusi").some(x=>tocco([d,d],x))?"Questo giorno è tra i giorni di chiusura: prima toglilo da lì.":"";
+ errore(spD,$("#spE"),m);bad.delete(spD);if(m)return(/orari|chiusura deve/.test(m)?spA:spD).focus();spD.value="";[spA.value,spC.value]=val(C,"orari");set("spe|"+d,[a,c]);spD.focus()};
+$("#spL").sync=()=>{const u=$("#spL");u.textContent="";speciali().forEach(d=>{const v=val(C,"spe|"+d),n=lungo(d);u.append(el("li",{},el("span",{},n+", "+v.filter(Boolean).join(" – ")),el("button",{type:"button",className:"lk",ariaLabel:"Togli l'orario di "+n,onclick:()=>{set("spe|"+d,null);spD.focus()}},"Togli")))});if(!spD.value&&!spA.value&&!spC.value)[spA.value,spC.value]=val(C,"orari")};
 const hA=$("#hA"),hC=$("#hC"),tel=$("#tel"),orari=vedi=>{const a=hA.value,c=hC.value,m=!a||!c?"Scrivi tutti e due gli orari.":c<=a?"La chiusura deve venire dopo l'apertura.":"";errore(hC,$("#hE"),m,vedi);set("orari",m?val(B,"orari"):[a,c])};
 vivo(hA,orari);vivo(hC,orari);
 vivo(tel,vedi=>{const v=clean(tel.value),n=v.replace(/\D/g,"").length,ok=/^\+?[\d\s.\/-]+$/.test(v)&&n>5&&n<14;errore(tel,$("#telE"),ok?"":"Controlla il numero: solo cifre e spazi, per esempio 0875 530491.",vedi);set("tel",ok?v:val(B,"tel"))});
@@ -390,9 +431,9 @@ function mostra(){clearTimeout(dt0);conta();const o=oggi(),ok=isD(day.value),v=o
  $("#x1").textContent=quanti(val(C,"day|"+o).length,"piatto per oggi","piatti per oggi","Per oggi non c'è niente");
  $("#x2").textContent=quanti(new Set(a.concat(s).map(kk)).size,"piatto finito","piatti finiti","Nessun piatto finito");
  $("#x3").textContent=av?av.u&&av.u<o?"Scaduto, sul sito non si vede":"C'è un avviso"+(av.u?" fino al "+it(av.u):""):"Nessun avviso";
- $("#x4").textContent=quanti(C.piatti.length+C.np.length,"voce","voci","");const h=val(C,"orari");$("#x5").textContent=h.join(" – ")+", "+val(C,"tel");
+ $("#x4").textContent="Cambia un prezzo o nascondi un piatto";const h=val(C,"orari");$("#x5").textContent=h.join(" – ")+", "+val(C,"tel");
  $("#x6").textContent=quanti(C.np.length,"piatto aggiunto","piatti aggiunti","Nessun piatto aggiunto");
- $("#selN").hidden=!!v.length;const S=$("#sel");S.textContent="";v.forEach(n=>S.append(el("li",{},el("span",{},n),el("button",{type:"button",className:"lk",ariaLabel:"Togli "+n,onclick:()=>{unGiorno(val(C,gid()).filter(x=>x!==n));$("#sel button")?.focus()}},"Togli"))));
+ $("#selN").hidden=!!v.length;{const p=v.length?null:prima();$("#ieri").hidden=!p;if(p){const g=(Date.parse(o)-Date.parse(p))/864e5;$("#ieriB").textContent=g===1&&day.value===o?"Copia da ieri":"Copia da "+lungo(p).replace(/ \d{4}$/,"");$("#ieriT").textContent=pl(val(C,"day|"+p))}}const S=$("#sel");S.textContent="";v.forEach(n=>S.append(el("li",{},el("span",{},n),el("button",{type:"button",className:"lk",ariaLabel:"Togli "+n,onclick:()=>{unGiorno(val(C,gid()).filter(x=>x!==n));$("#sel button")?.focus()}},"Togli"))));
  const T=fa=>p=>{const b=el("button",{type:"button",className:"t",onclick:()=>fa(p)},el("span",{},p.n),el("small"));return[b]};
  gruppi($("#lDay"),lista([]),T(tocca));$$("#lDay li").forEach(l=>$("button",l).setAttribute("aria-pressed",v.some(n=>kk(n)===l.dataset.k)));
  const f=$("#lFin"),prev=document.activeElement?.closest?.("#lFin li")?.dataset.k;gruppi(f,lista(a.concat(s)),T(finito_));$$("li",f).forEach(l=>{const h=n=>kk(n)===l.dataset.k,S=s.some(h),O=a.some(h),b=$("button",l);b.setAttribute("aria-pressed",S||O);$("small",b).textContent=S?"Finito":O?"Finito oggi":"";prev===l.dataset.k&&b.focus()});
@@ -400,7 +441,7 @@ function mostra(){clearTimeout(dt0);conta();const o=oggi(),ok=isD(day.value),v=o
  for(const i of bad.keys())i.isConnected||bad.delete(i);
  if(!bad.has(avT)&&!bad.has(avD)){const F=document.activeElement;F!==avT&&(avT.value=av?av.t:"");F!==avD&&(avD.value=av?av.u:"")}
  $("#avN").textContent=clean(avT.value).length+" lettere su 160";$("#avH").textContent=isD(avD.value)?"Fino a "+lungo(avD.value)+" compreso.":"Senza data resta finché non lo togli.";$("#avX").hidden=!av&&!avT.value&&!avD.value;
- $$("[data-per]").forEach(b=>b.sync());
+ $$("[data-per]").forEach(b=>b.sync());$("#spL").sync();
  if(!bad.has(hC)){hA.value!==h[0]&&(hA.value=h[0]);hC.value!==h[1]&&(hC.value=h[1])}
  if(!bad.has(tel)&&document.activeElement!==tel)tel.value=val(C,"tel");$("#boz").checked=val(C,"boz");
  $("#nW").hidden=!C.np.length;const L=$("#nL");L.textContent="";C.np.forEach(p=>L.append(el("li",{},el("span",{},p.n+", "+p.p+" €"),el("button",{type:"button",className:"lk",ariaLabel:"Togli "+p.n,onclick:()=>{set("np|"+p.k,null);$("#nN").focus()}},"Togli"))));
@@ -416,35 +457,96 @@ dice=(id,v)=>{const[t,a]=id.split("|"),o=val(B,id),n=nome(a||"");switch(t){
  case"pre":return[n,eu(o),eu(v)];case"np":{const f=x=>x?[x.rep+(x.por&&x.por!=="-"?", "+x.por.toLowerCase():""),eu(x.p),x.ing?alle(x.ing):"senza ingredienti"].join(", "):"non c'è";return["Piatto aggiunto: "+n,f(o),f(v)]}
  case"ing":return["Ingredienti di "+n,o?alle(o):"quelli scritti nel sito",v?alle(v):"quelli scritti nel sito"];
  case"chiusi":return["Giorni di chiusura",o.map(detto).join("; ")||"nessuno",v.map(detto).join("; ")||"nessuno"];case"aperti":return["Aperture speciali",o.map(detto).join("; ")||"nessuna",v.map(detto).join("; ")||"nessuna"];
- case"orari":return["Orario",o.join(" – "),v.join(" – ")];case"tel":return["Telefono",o||"nessuno",v];case"boz":return["Scritta \u201cda confermare\u201d",o?"si vede":"non si vede",v?"si vede":"non si vede"]}},
-annulla=id=>{id?ops.delete(id):ops.clear();bad.forEach((_,i)=>{i.removeAttribute("aria-invalid")});bad.clear();$$(".er").forEach(e=>e.textContent="");C=parse(scrivi());mostra();riepilogo()},
+ case"spe":{const f=x=>x?x.filter(Boolean).join(" – "):"come sempre";return["Orario di "+lungo(a),f(o),f(v)]}
+ case"orari":return["Orario di sempre",o.join(" – "),v.join(" – ")];case"tel":return["Telefono",o||"nessuno",v];case"boz":return["Scritta \u201cda confermare\u201d",o?"si vede":"non si vede",v?"si vede":"non si vede"]}},
+annulla=id=>{id?ops.delete(id):ops.clear();bad.forEach((_,i)=>{i.removeAttribute("aria-invalid")});bad.clear();$$(".er").forEach(e=>e.textContent="");C=parse(scrivi());bozza();mostra();riepilogo()},
 riepilogo=()=>{const u=$("#ch");u.textContent="";ops.forEach((v,id)=>{const[t,a,b]=dice(id,v);u.append(el("li",{},el("strong",{},t),el("span",{},a+" → "+b),el("button",{type:"button",className:"lk",ariaLabel:"Annulla: "+t,onclick:()=>{annulla(id);$("#dH").focus()}},"Annulla questa")))});
- ops.size||u.append(el("li",{},el("span",{style:"padding-bottom:8px"},"Non c'è niente da salvare.")));$("#ways").hidden=$("#undo").hidden=!ops.size;$("#downT").textContent=$("#copyT").textContent="";$("#man").hidden=true},
+ ops.size||u.append(el("li",{},el("span",{style:"padding-bottom:8px"},"Non c'è niente da salvare.")));$("#ways").hidden=$("#altri").hidden=$("#undo").hidden=!ops.size;prepara();$("#downT").textContent=$("#copyT").textContent="";$("#man").hidden=true},
 vai=(i,m)=>{const d=i.closest("details");if(d)d.open=true;i.closest("li")&&i.closest("li").hidden&&($("#qPre").value="",filtra($("#lPre")));i.focus();i.scrollIntoView({block:"center"});dico(m)};
 $("#save").onclick=()=>{const F=document.activeElement;F&&F.blur&&F.blur();
  for(const[i,m]of bad){const E=document.getElementById((i.getAttribute("aria-describedby")||"").split(" ").pop());E&&errore(i,E,m);return vai(i,"C'è un errore da correggere")}
- const so=[["#free","#freeE","Premi Aggiungi, oppure cancella quello che hai scritto."],["#nN","#nNE","Premi Aggiungi il piatto in fondo, oppure cancella il nome."],["#chiusi1","#chiusiE","Premi Aggiungi la chiusura, oppure cancella la data."],["#aperti1","#apertiE","Premi Aggiungi l'apertura, oppure cancella la data."],["#nT","#nTE","Manca il nome del piatto nuovo: completa qui sopra, oppure cancella."]];
+ const so=[["#free","#freeE","Premi Aggiungi, oppure cancella quello che hai scritto."],["#nN","#nNE","Premi Aggiungi il piatto in fondo, oppure cancella il nome."],["#chiusi1","#chiusiE","Premi Aggiungi la chiusura, oppure cancella la data."],["#aperti1","#apertiE","Premi Aggiungi l'apertura, oppure cancella la data."],["#spD","#spE","Premi Aggiungi l'orario, oppure cancella la data."],["#nT","#nTE","Manca il nome del piatto nuovo: completa qui sopra, oppure cancella."]];
  for(const[a,e,m]of so)if($(a).value.trim()){$(e).textContent=m;return vai($(a),"Manca un passaggio")}
  if(iS.value&&ING.i.T.value!==(ING.i.ini||"")){$("#iTE").textContent="Premi Cambia gli ingredienti, oppure cancella quello che hai scritto.";return vai(ING.i.T,"Manca un passaggio")}
  if(!ops.size)return dico("Non hai ancora cambiato niente");
- mostra();riepilogo();$("#dlg").showModal();$("#dlg").scrollTop=0;$("#dH").focus({preventScroll:true})};
-$("#back").onclick=()=>$("#dlg").close();$("#dlg").onclose=()=>$("#save").focus();
+ mostra();$("#persi").textContent="";$("#ch").hidden=false;$("#dH").textContent="Controlla le modifiche";$("#stato").hidden=!att;$("#late").hidden=true;$("#altri").open=false;riepilogo();fresco();$("#dlg").showModal();$("#dlg").scrollTop=0;$("#dH").focus({preventScroll:true})};
+$("#back").onclick=()=>$("#dlg").close();$("#dlg").onclose=()=>{$("#late").hidden=$("#stato").hidden;$("#save").focus()};
 $("#undo").onclick=()=>{if(confirm("Vuoi annullare tutte le modifiche?")){annulla();$("#dlg").close()}};
-const fatto=t=>{esportato=t;try{localStorage.gestione=JSON.stringify([Date.now(),base,t])}catch{}};
+const fatto=t=>{esportato=t;bozza()};
 $("#down").onclick=()=>{const t=scrivi(),u=URL.createObjectURL(new Blob([t],{type:"text/plain;charset=utf-8"})),a=el("a",{href:u,download:"dati.txt"});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);fatto(t);$("#downT").textContent="Fatto. Lo trovi tra i file scaricati."};
 $("#copy").onclick=async()=>{const t=scrivi(),m=$("#man");let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{m.hidden=false;m.value=t;m.focus();m.select();try{ok=document.execCommand("copy")}catch{}if(ok){m.hidden=true;$("#copy").focus()}}
  fatto(t);$("#copyT").textContent=ok?"Copiato. Ora vai al passo 2.":"Il telefono non lo permette. Tieni premuto sul testo qui sotto, scegli Seleziona tutto e poi Copia."};
+/* ---------- conferme per le modifiche strane ---------- */
+const giorni=(a,n)=>new Date(Date.parse(a)+n*864e5).toISOString().slice(0,10),
+/* periodi chiusi di fila; la domenica unisce due periodi */
+filaChiusi=M=>{const S=new Set();val(M,"chiusi").forEach(x=>{const p=per(x);if(!p||!p[0][2]||!p[1][2])return;for(let d=iso(p[0]),z=iso(p[1]),n=0;d<=z&&n<4e3;d=giorni(d,1),n++)S.add(d)});
+ const R=[];let i,f,n=0;[...S].sort().forEach(d=>{const g=f?(Date.parse(d)-Date.parse(f))/864e5:0;if(g===1||g===2&&new Date(giorni(f,1)).getUTCDay()===0)n+=g;else{n&&R.push([i,f,n]);i=d;n=1}f=d});n&&R.push([i,f,n]);return R.filter(x=>x[2]>14)},
+fuori=M=>{const D=M.piatti.filter(p=>!p.off).concat(M.np),F=val(M,"finO|"+oggi()).concat(val(M,"finS")).map(kk);return[D.filter(p=>F.includes(p.k)||val(M,"pre|"+p.k)==="no").length,D.length]},
+num=v=>/^\d/.test(v||"")?+v.replace(",","."):null,
+strane=()=>{const L=[];ops.forEach((v,id)=>{const[t,k]=id.split("|");if(t!=="pre"&&t!=="np"||!v)return;const o=val(B,id),a=num(t==="np"?o&&o.p:o),b=num(t==="np"?v.p:v);if(b===null||a===b)return;
+  if(b<1||a!==null&&(!a||Math.abs(b-a)/a>.4+1e-9))L.push([id+b,(nome(k)+": "+(a===null?"il prezzo è "+eu(t==="np"?v.p:v):"il prezzo passa da "+eu(t==="np"?o.p:o)+" a "+eu(t==="np"?v.p:v))).replace(/ €/g,"\u00a0€")])});
+ const pr=filaChiusi(B).map(String);filaChiusi(C).forEach(x=>pr.includes(String(x))||L.push(["c"+x,"Chiusi per "+x[2]+" giorni di fila, dal "+it(x[0])+" al "+it(x[1])]));
+ const[f,n]=fuori(C);f*2>n&&f>fuori(B)[0]&&L.push(["f"+f,"Sul menù mancano "+f+" piatti su "+n]);return L};
+let certi=new Set(),okT=0,nuovi_=null;
+const REPO="https://github.com/angelo9909i090/antenato/issues/new?title="+encodeURIComponent("Aggiorna il sito"),
+lf=t=>t.replace(/\r\n/g,"\n"),pari=t=>lf(t).replace(/\s+$/,""),
+corpo=()=>"Versione: "+ver+"\n\n```\n"+lf(scrivi())+"\n```\n";
+function prepara(){const L=ops.size?strane():[],box=$("#sicL");box.textContent="";certi=new Set([...certi].filter(k=>L.some(x=>x[0]===k)));$("#sic").hidden=!L.length;
+ L.forEach(([k,m])=>{const c=el("input",{type:"checkbox",checked:certi.has(k),onchange:()=>{c.checked?certi.add(k):certi.delete(k);apri()}});box.append(el("label",{className:"chk"},c,el("span",{},m)))});
+ const apri=()=>{const apici=scrivi().includes("```"),no=apici||L.some(x=>!certi.has(x[0]))||!!nuovi_;$("#vie").hidden=no;$("#altri").hidden=no||!ops.size;
+  $("#fermo").textContent=nuovi_||!ops.size?"":apici?"In un testo ci sono tre accenti rovesciati (```): toglili, poi salva.":no?"Per salvare metti prima il segno nel riquadro rosso qui sopra.":""};
+ $("#conf").hidden=!nuovi_;const u=REPO+"&body="+encodeURIComponent(corpo()),lungo_=u.length>7800;$("#inv").href=lungo_?REPO:u;$("#inv").lungo=lungo_;$("#inc").hidden=!lungo_;$("#via1").hidden=!ver;if(!ver)$("#altri").open=true;$("#invE").textContent="";apri()}
+
+/* ---------- il sito e' cambiato nel frattempo? ---------- */
+const prendi=async()=>{const r=await fetch("../dati.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const b=await r.arrayBuffer(),t=testo(b);if(/^\s*</.test(t)||!parse(t).piatti.length)throw 0;return[b,t]},
+fresco=async()=>{if(aMano)return okT=Date.now(),true;try{const[b,t]=await prendi();if(t===base){okT=Date.now();return true}if(att&&pari(t)===att.t){await arrivato(b);return false}nuovi_=b;prepara();return false}catch{return null}},
+liste=["day","finO","finS","chiusi","aperti"],
+/* rimette le modifiche sopra dati nuovi; dice quali non si possono piu' rimettere */
+riporta=(O,B0)=>{const persi=[];for(let[id,v]of O){const[t,a]=id.split("|"),o=val(B0,id),n=val(B,id);
+  if(t==="pre"&&n===null){persi.push(([...B0.piatti].find(p=>p.k===a)||{n:a}).n);continue}
+  if(t==="finO"&&a<oggi())continue;
+  if(liste.includes(t)&&!uguali(o,n)){v=n.filter(x=>v.includes(x)||!o.includes(x)).concat(v.filter(x=>!o.includes(x)&&!n.includes(x)));if(t==="day")v=v.slice(0,14)}
+  uguali(v,n)||ops.set(id,v)}
+ C=parse(scrivi());bozza();mostra();return persi};
+$("#confB").onclick=async()=>{const b=nuovi_,O=[...ops],B0=B;nuovi_=null;await parti(b,true);const p=riporta(O,B0);riepilogo();$("#persi").textContent=p.length?"Non ho potuto rimettere il prezzo di: "+p.join(", ")+". Non è più nel menù.":"";$("#dH").textContent="Ricontrolla le modifiche";$("#dH").focus()};
+
+/* ---------- salva sul sito ---------- */
+let att=null,occ=false;
+/* lo stesso messaggio nella finestra di controllo e, se e' chiusa, in cima alla pagina */
+const stato=(t,...x)=>{["#stato","#late"].forEach(s=>$(s).replaceChildren(el("p",{},t),...x.map(f=>f())));$("#stato").hidden=false;$("#late").hidden=$("#dlg").open},
+attendi=t=>{att={t:pari(t),n:0};stato("Su GitHub premi il pulsante verde, poi torna qui. Sto aspettando che il sito si aggiorni: ci vogliono uno o due minuti.")},
+arrivato=async b=>{const O=[...ops],B0=B;att=null;esportato="";await parti(b,true);riporta(O,B0);if($("#dlg").open){riepilogo();$("#ch").hidden=!ops.size;$("#dH").textContent=ops.size?"Restano altre modifiche":"Salvato";$("#dlg").scrollTop=0}stato("Fatto: il sito è aggiornato",()=>el("a",{className:"go",href:"../menu/",target:"_blank",rel:"noopener"},"Guarda il menù"))},
+giro=async()=>{if(!att||document.hidden||occ)return;occ=true;const A=att;try{const[b,t]=await prendi();if(att===A&&pari(t)===A.t)await arrivato(b)}catch{}occ=false;
+ if(att===A&&++A.n>=30){att=null;stato("Il sito non è ancora cambiato. Controlla di aver premuto il pulsante verde su GitHub e di essere entrato con il tuo accesso. Se l'hai fatto, aspetta ancora un po'; altrimenti premi di nuovo Salva sul sito.",()=>el("button",{type:"button",onclick:()=>{attendi(A.t);giro()}},"Guarda ancora"))}};
+setInterval(giro,1e4);document.addEventListener("visibilitychange",()=>{giro();if(!document.hidden&&$("#dlg").open&&!att&&!nuovi_)fresco()});
+$("#inv").onclick=async e=>{const a=$("#inv"),t=scrivi(),E=$("#invE");E.textContent="";
+ const via=()=>{if(a.lungo)navigator.clipboard?.writeText(corpo()).catch(()=>E.textContent="Non riesco a copiare il testo. Usa gli altri modi per salvare, qui sotto.");esportato=t;attendi(t);bozza()};
+ if(Date.now()-okT<3e4)return via();
+ e.preventDefault();const o=await fresco();if(o===null)return E.textContent="Non riesco a leggere il sito. Controlla la connessione e premi ancora.";if(!o||scrivi()!==t)return;
+ const w=open(a.href,"_blank");if(!w)return E.textContent="Tutto a posto: premi ancora Salva sul sito.";w.opener=null;via()};
+
+/* ---------- anteprima ---------- */
+const prv=$("#prv"),pvF=$("#pvF"),vedi=b=>{$$("[data-pv]").forEach(x=>x.setAttribute("aria-pressed",x===b));pvF.src=b.dataset.pv};
+$$("[data-pv]").forEach(b=>b.onclick=()=>vedi(b));
+$("#ant").onclick=()=>{try{sessionStorage["antenato-anteprima"]=scrivi()}catch{return $("#fermo").textContent="Questo telefono non permette la prova."}prv.showModal();vedi($("[data-pv]"))};
+$("#pvX").onclick=()=>prv.close();prv.onclose=()=>{pvF.src="about:blank";try{sessionStorage.removeItem("antenato-anteprima")}catch{}$("#ant").focus()};
+
+/* le modifiche in corso restano su questo telefono, se la pagina si chiude */
+function bozza(){try{ops.size?localStorage.gestione=JSON.stringify({q:Date.now(),b:base,o:[...ops],i:att?esportato:""}):localStorage.removeItem("gestione")}catch{}}
+const riprendi=()=>{let d;try{d=JSON.parse(localStorage.gestione||"null")}catch{}if(!d||!d.o||Date.now()-d.q>432e5)return;riporta(d.o,parse(d.b));if(!ops.size)return;
+ if(d.i){esportato=d.i;attendi(d.i);bozza()}else stato("Ho ripreso le modifiche che non avevi ancora salvato.")};
 addEventListener("beforeunload",e=>{if(ops.size&&scrivi()!==esportato||bad.size||$("#free").value||$("#nN").value){e.preventDefault();e.returnValue=""}});
 
 /* ---------- avvio ---------- */
-let g0;const parti=t=>{const M=parse(t);if(/^\s*</.test(t)||!M.piatti.length||!M.r.some(x=>x.t==="tel"))throw 0;base=t;B=C=M;ops.clear();g0=day.value=oggi();
- [day,avD,...$$("[data-per] input")].forEach(i=>i.min=g0);$("#load").hidden=$("#fail").hidden=true;$("#app").hidden=$("#bar").hidden=false;mostra();
- try{const[q,b,n]=JSON.parse(localStorage.gestione||"[]");$("#late").hidden=!(b===t&&n!==t&&Date.now()-q<36e5)}catch{}},
-testo=b=>new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(b),
+let g0;const testo=b=>new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(b),
+parti=async(b,ancora)=>{const t=testo(b),M=parse(t);if(/^\s*</.test(t)||!M.piatti.length||!M.r.some(x=>x.t==="tel"))throw 0;
+ let h="";try{h=[...new Uint8Array(await crypto.subtle.digest("SHA-256",b))].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,12)}catch{}
+ base=t;ver=h;B=C=M;ops.clear();okT=Date.now();nuovi_=null;if(!ancora||!day.value)day.value=oggi();g0=oggi();
+ [day,avD,spD,...$$("[data-per] input")].forEach(i=>i.min=g0);$("#load").hidden=$("#fail").hidden=true;$("#app").hidden=$("#bar").hidden=false;mostra();ancora||riprendi()},
 rotto=m=>{$("#load").hidden=true;$("#fail").hidden=false;$("#failT").textContent=m},
-carica=async()=>{$("#fail").hidden=true;$("#load").hidden=false;try{const r=await fetch("../dati.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;parti(testo(await r.arrayBuffer()))}catch{rotto("Non riesco a leggere i dati del sito. Controlla la connessione e riprova.")}};
-$("#retry").onclick=carica;$("#relo").onclick=()=>location.reload();
-$("#pick").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{parti(testo(await f.arrayBuffer()))}catch{rotto("Questo file non va bene. Scegli quello che si chiama dati.txt.")}};
+carica=async()=>{$("#fail").hidden=true;$("#load").hidden=false;try{const r=await fetch("../dati.txt?"+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;aMano=false;await parti(await r.arrayBuffer())}catch{rotto("Non riesco a leggere i dati del sito. Controlla la connessione e riprova.")}};
+$("#retry").onclick=carica;
+$("#pick").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{aMano=true;await parti(await f.arrayBuffer())}catch{rotto("Questo file non va bene. Scegli quello che si chiama dati.txt.")}};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&B&&g0!==oggi()){if(day.value===g0)day.value=oggi();g0=oggi();mostra()}});
 carica();
 </script>
