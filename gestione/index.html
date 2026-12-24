@@ -398,7 +398,7 @@ $("#spB").onclick=()=>{const d=spD.value,a=spA.value,c=spC.value,m=!isD(d)?"Sceg
 $("#spL").sync=()=>{const u=$("#spL");u.textContent="";speciali().forEach(d=>{const v=val(C,"spe|"+d),n=lungo(d);u.append(el("li",{},el("span",{},n+", "+v.filter(Boolean).join(" – ")),el("button",{type:"button",className:"lk",ariaLabel:"Togli l'orario di "+n,onclick:()=>{set("spe|"+d,null);spD.focus()}},"Togli")))});if(!spD.value&&!spA.value&&!spC.value)[spA.value,spC.value]=val(C,"orari")};
 const hA=$("#hA"),hC=$("#hC"),tel=$("#tel"),orari=vedi=>{const a=hA.value,c=hC.value,m=!a||!c?"Scrivi tutti e due gli orari.":c<=a?"La chiusura deve venire dopo l'apertura.":"";errore(hC,$("#hE"),m,vedi);set("orari",m?val(B,"orari"):[a,c])};
 vivo(hA,orari);vivo(hC,orari);
-vivo(tel,vedi=>{const v=clean(tel.value),n=v.replace(/\D/g,"").length,ok=/^\+?[\d\s.\/-]+$/.test(v)&&n>5&&n<14;errore(tel,$("#telE"),ok?"":"Controlla il numero: solo cifre e spazi, per esempio 0875 530491.",vedi);set("tel",ok?v:val(B,"tel"))});
+vivo(tel,vedi=>{const v=clean(tel.value),n=v.replace(/\D/g,"").length,ok=/^\+?[\d\s.\/-]+$/.test(v)&&n>5&&n<14;errore(tel,$("#telE"),ok?"":"Controlla il numero: solo cifre e spazi, per esempio 0875 530491.",vedi);set("tel",ok?v.replace(/[.\/-]+/g," ").replace(/\s+/g," ").trim():val(B,"tel"))});
 $("#boz").onchange=e=>set("boz",e.target.checked);
 
 /* 6. piatto nuovo e ingredienti */
@@ -517,7 +517,7 @@ const stato=(t,...x)=>{["#stato","#late"].forEach(s=>$(s).replaceChildren(el("p"
 attendi=t=>{att={t:pari(t),n:0};stato("Su GitHub premi il pulsante verde, poi torna qui. Sto aspettando che il sito si aggiorni: ci vogliono uno o due minuti.")},
 arrivato=async b=>{const O=[...ops],B0=B;att=null;esportato="";await parti(b,true);riporta(O,B0);if($("#dlg").open){riepilogo();$("#ch").hidden=!ops.size;$("#dH").textContent=ops.size?"Restano altre modifiche":"Salvato";$("#dlg").scrollTop=0}stato("Fatto: il sito è aggiornato",()=>el("a",{className:"go",href:"../menu/",target:"_blank",rel:"noopener"},"Guarda il menù"))},
 giro=async()=>{if(!att||document.hidden||occ)return;occ=true;const A=att;try{const[b,t]=await prendi();if(att===A&&pari(t)===A.t)await arrivato(b)}catch{}occ=false;
- if(att===A&&++A.n>=30){att=null;stato("Il sito non è ancora cambiato. Controlla di aver premuto il pulsante verde su GitHub e di essere entrato con il tuo accesso. Se l'hai fatto, aspetta ancora un po'; altrimenti premi di nuovo Salva sul sito.",()=>el("button",{type:"button",onclick:()=>{attendi(A.t);giro()}},"Guarda ancora"))}};
+ if(att===A&&++A.n>=30){att=null;stato("Il sito non è ancora cambiato. Controlla di aver premuto il pulsante verde su GitHub e di essere entrato con il tuo accesso. Se l'hai fatto, aspetta ancora un po'; altrimenti premi di nuovo Salva sul sito. Se c'era un errore, GitHub ti ha scritto il motivo sotto la richiesta.",()=>el("a",{href:"https://github.com/angelo9909i090/antenato/issues?q=is%3Aissue",target:"_blank",rel:"noopener"},"Leggi la risposta su GitHub"),()=>el("button",{type:"button",onclick:()=>{attendi(A.t);giro()}},"Guarda ancora"))}};
 setInterval(giro,1e4);document.addEventListener("visibilitychange",()=>{giro();if(!document.hidden&&$("#dlg").open&&!att&&!nuovi_)fresco()});
 $("#inv").onclick=async e=>{const a=$("#inv"),t=scrivi(),E=$("#invE");E.textContent="";
  const via=()=>{if(a.lungo)navigator.clipboard?.writeText(corpo()).catch(()=>E.textContent="Non riesco a copiare il testo. Usa gli altri modi per salvare, qui sotto.");esportato=t;attendi(t);bozza()};
@@ -533,7 +533,7 @@ $("#pvX").onclick=()=>prv.close();prv.onclose=()=>{pvF.src="about:blank";try{ses
 
 /* le modifiche in corso restano su questo telefono, se la pagina si chiude */
 function bozza(){try{ops.size?localStorage.gestione=JSON.stringify({q:Date.now(),b:base,o:[...ops],i:att?esportato:""}):localStorage.removeItem("gestione")}catch{}}
-const riprendi=()=>{let d;try{d=JSON.parse(localStorage.gestione||"null")}catch{}if(!d||!d.o||Date.now()-d.q>432e5)return;riporta(d.o,parse(d.b));if(!ops.size)return;
+const riprendi=()=>{let d;try{d=JSON.parse(localStorage.gestione||"null")}catch{}if(!d||!d.o)return;if(Date.now()-d.q>432e5){ops.clear();bozza();d.i||stato("Più di 12 ore fa avevi iniziato delle modifiche senza salvarle. Non le ho rimesse: se servono ancora, rifalle.");return}riporta(d.o,parse(d.b));if(!ops.size)return;
  if(d.i){esportato=d.i;attendi(d.i);bozza()}else stato("Ho ripreso le modifiche che non avevi ancora salvato.")};
 addEventListener("beforeunload",e=>{if(ops.size&&scrivi()!==esportato||bad.size||$("#free").value||$("#nN").value){e.preventDefault();e.returnValue=""}});
 

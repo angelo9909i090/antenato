@@ -22,7 +22,7 @@ jobs:
       GH_REPO: ${{ github.repository }}
       N: ${{ github.event.issue.number }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: main
       - id: dati
@@ -46,4 +46,4 @@ jobs:
           [ -f "$F" ] || echo "Qualcosa non ha funzionato. Il sito non è cambiato: riprova, oppure usa gli altri modi per salvare." > "$F"
           [ "${{ job.status }}" = "success" ] || echo "Il salvataggio non è riuscito. Riprova, oppure usa gli altri modi per salvare." > "$F"
           gh issue comment "$N" --body-file "$F"
-          if [ "$OK" = "true" ]; then gh issue close "$N"; fi
+          if [ "$OK" = "true" ] && [ "${{ job.status }}" = "success" ]; then gh issue close "$N"; fi
