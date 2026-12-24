@@ -19,6 +19,7 @@
 # A mano si scrivono cosi' (senza il # davanti):
 # Avviso: Domani siamo chiusi per lavori
 # Avviso fino al 6/1/2027: Il 6 gennaio siamo chiusi
+# Orario del 31/12/2026: 12:00-14:00
 # Non disponibili: Pesce spada; Caprese
 # Non disponibili il 24/12/2026: Lasagna
 # Nuovo piatto: Mare; Primi; Nome del piatto; 8; pasta ([grano duro]), pomodoro
