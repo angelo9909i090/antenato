@@ -2,7 +2,7 @@
 #  RISTO SELF L'ANTENATO: I DATI DEL SITO
 #  Cambia solo quello che sta DOPO i due punti, poi salva.
 #  Le righe che iniziano con # sono spiegazioni: il sito non le legge.
-#  Per controllare di aver scritto bene apri l'indirizzo del sito con in fondo ?controlla
+#  Per controllare di aver scritto bene apri la pagina del menu con in fondo ?controlla
 # ============================================================
 
 
@@ -12,6 +12,18 @@
 # Se per oggi non c'e' una riga, sul sito non compare niente.
 # Esempio (senza il # davanti):
 # 24/12/2026: Pasta alle cozze; Baccala' in umido; Insalata mista
+
+
+# ----- AVVISI, PIATTI FINITI, PIATTI NUOVI -----
+# La via piu' comoda e' la pagina /gestione/ del sito: prepara lei queste righe.
+# A mano si scrivono cosi' (senza il # davanti):
+# Avviso: Domani siamo chiusi per lavori
+# Avviso fino al 6/1/2027: Il 6 gennaio siamo chiusi
+# Non disponibili: Pesce spada; Caprese
+# Non disponibili il 24/12/2026: Lasagna
+# Nuovo piatto: Mare; Primi; Nome del piatto; 8; pasta ([grano duro]), pomodoro
+# Ingredienti di Lasagna: pasta ([grano duro], [uova]), pomodoro
+# Gli allergeni vanno tra parentesi quadre. Per togliere un piatto scrivi no al posto del prezzo.
 
 
 # ----- TELEFONO E ORARI -----
